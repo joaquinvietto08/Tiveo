@@ -106,6 +106,7 @@ const LocationMap = ({ navigation, route }) => {
       location.latitude,
       location.longitude
     );
+
     setAddressComponents(fetchedAddress);
   };
 

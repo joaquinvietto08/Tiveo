@@ -25,12 +25,12 @@ export const translateService = (service) => {
   return serviceMap[service] || service;
 };
 
-export const translateType = (type) => {
-  const typeMap = {
-    "home-service": "Servicio a domicilio",
-    "place-service": "Servicio en lugar",
+export const translateAvailabilityRequest = (availability) => {
+  const availabilityRequestMap = {
+    available: "Ahora mismo",
+    busy: "A coordinar",
   };
-  return typeMap[type] || type;
+  return availabilityRequestMap[availability] || availability;
 };
 
 export const translateAvailability = (availability) => {
@@ -62,14 +62,42 @@ export const formatTime = (dateTimeString) => {
   });
 };
 
-export const translateStatus = (status) => {
+export const translateStatus = (status, moment) => {
+  if (status === "confirm") {
+    if (moment === "scheduled") {
+      return "Programado";
+    }
+    if (moment === "now") {
+      return "Confirmado";
+    }
+  }
   const statusMap = {
     pending: "Pendiente",
+    going: "En camino",
     cancelled: "Cancelado",
-    finished: "Finalizado",
-    scheduled: "Programado",
+    done: "Finalizado",
     "on-progress": "en progreso",
   };
 
   return statusMap[status] || status;
+};
+
+export const getTimeExperience = (joinedDateStr, mode = "number") => {
+  const joined = new Date(joinedDateStr);
+  const now = new Date();
+  const years = now.getFullYear() - joined.getFullYear();
+  const months = now.getMonth() - joined.getMonth();
+  const totalMonths = years * 12 + months;
+
+  if (mode === "number") {
+    return totalMonths >= 12 ? Math.floor(totalMonths / 12) : totalMonths;
+  }
+
+  if (mode === "label") {
+    return totalMonths >= 12
+      ? "Años de experiencia en Tiveo"
+      : "Meses de experiencia en Tiveo";
+  }
+
+  return "";
 };

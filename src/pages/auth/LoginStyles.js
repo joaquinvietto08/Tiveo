@@ -1,8 +1,9 @@
 import { StyleSheet } from "react-native";
+import { colors } from "../../styles/globalStyles";
 
 export const styles = StyleSheet.create({
   mainContainer: {
-    backgroundColor: "#F5F5F5",
+    backgroundColor: colors.background,
     flex: 1,
   },
   container: {
@@ -92,7 +93,7 @@ export const styles = StyleSheet.create({
     fontFamily: "Inter-Regular",
   },
   confirmButton: {
-    backgroundColor: "#FF9D00",
+    backgroundColor: colors.primary,
     width: "100%",
     height: 48,
     borderRadius: 8,

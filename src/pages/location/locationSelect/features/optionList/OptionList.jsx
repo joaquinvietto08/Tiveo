@@ -4,6 +4,8 @@ import { styles } from "./OptionListStyles";
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 import firestore from "@react-native-firebase/firestore";
 import { LocationContext } from "../../../../../context/LocationContext";
+import { UserContext } from "../../../../../context/UserContext";
+import { colors } from "../../../../../styles/globalStyles";
 
 const DefaultItem = ({ item, navigation }) => {
   let iconName;
@@ -28,7 +30,7 @@ const DefaultItem = ({ item, navigation }) => {
       onPress={handlePress}
     >
       <View style={styles.locationSelect__optionList__iconContainer}>
-        <FontAwesome6 name={iconName} size={18} color="#FF9D00" />
+        <FontAwesome6 name={iconName} size={18} color={colors.primary} />
       </View>
       <View style={styles.locationSelect__optionList__subContainer}>
         <Text style={styles.locationSelect__optionList__optionName}>
@@ -69,9 +71,11 @@ const LocationItem = ({ item, onSelect }) => {
   );
 };
 
-const OptionList = ({ navigation }) => {
+const OptionList = ({ navigation, setShowLoading }) => {
   const [locations, setLocations] = useState([]);
   const { setLocation } = useContext(LocationContext);
+  const { user } = useContext(UserContext);
+
   const defaultOptions = [
     { key: "1", name: "Mi ubicación actual" },
     { key: "2", name: "Seleccionar en el mapa" },
@@ -80,14 +84,27 @@ const OptionList = ({ navigation }) => {
   useEffect(() => {
     const fetchAddresses = async () => {
       try {
-        const snapshot = await firestore().collection("addresses").get();
-        const addressesList = snapshot.docs.map((doc) => ({
+        const clientRef = firestore().collection("clients").doc(user.uid);
+        const clientSnapshot = await clientRef.get();
+
+        if (!clientSnapshot.exists) {
+          console.log("El cliente no existe en Firestore.");
+          return;
+        }
+        const addressesSnapshot = await clientRef.collection("addresses").get();
+
+        const addressesList = addressesSnapshot.docs.map((doc) => ({
           key: doc.id,
           ...doc.data(),
         }));
+
         setLocations(addressesList);
       } catch (error) {
         console.error("Error al obtener direcciones de Firestore:", error);
+      } finally {
+        setTimeout(() => {
+          setShowLoading(false);
+        }, 1500);
       }
     };
 

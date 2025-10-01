@@ -3,9 +3,12 @@ import { StyleSheet, Dimensions } from "react-native";
 import MapView, { Marker, PROVIDER_GOOGLE } from "react-native-maps";
 import { mapStyle } from "./features/mapStyle";
 import { mapConfig } from "./features/mapConfig";
+import HomeMarker from "../markers/home/Home";
+import WorkerMarker from "../markers/worker/WorkerMarker";
+import PostulantMarker from "../markers/postulant/PostulantMarker";
 
 const MapComponent = forwardRef(
-  ({ region, markers, children, ...props }, ref) => {
+  ({ region, user, workers, workerType, children, ...props }, ref) => {
     return (
       <MapView
         ref={ref}
@@ -18,28 +21,32 @@ const MapComponent = forwardRef(
       >
         {children}
 
-        {markers?.map((marker, index) => (
+        {user?.map((user, index) => (
           <Marker
             key={index}
             coordinate={{
-              latitude: marker.latitude,
-              longitude: marker.longitude,
+              latitude: user.latitude,
+              longitude: user.longitude,
             }}
-            title={marker.title}
-            description={marker.description}
+            anchor={{ x: 0.5, y: 0.5 }}
+            tracksViewChanges={false}
           >
-            {/* Si el marcador es para el hogar, usar un SVG personalizado */}
-            {marker.type === "home" ? (
-              <SvgHomeMarker /> // Componente SVG personalizado para el hogar
+            {user.type === "home" ? <HomeMarker /> : null}
+          </Marker>
+        ))}
+
+        {workers?.map((worker, index) => (
+          <Marker
+            key={`worker-${index}`}
+            coordinate={{ latitude: worker.lat, longitude: worker.lng }}
+            anchor={{ x: 0.5, y: 0.5 }}
+            tracksViewChanges={false}
+            onPress={() => props.onSelectWorker(worker.uid)}
+          >
+            {workerType === "postulant" ? (
+              <PostulantMarker postulant={worker} />
             ) : (
-              // Otros marcadores pueden ser imágenes o íconos personalizados
-              <Marker
-                coordinate={{
-                  latitude: marker.latitude,
-                  longitude: marker.longitude,
-                }}
-                // Ruta de tu imagen para los trabajadores
-              />
+              <WorkerMarker worker={worker} />
             )}
           </Marker>
         ))}

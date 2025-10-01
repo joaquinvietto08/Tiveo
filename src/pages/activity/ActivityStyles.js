@@ -1,11 +1,11 @@
 import { StyleSheet } from "react-native";
+import { colors } from "../../styles/globalStyles";
 
 export const styles = StyleSheet.create({
   mainContainer: {
-    backgroundColor: "#F5F5F5",
+    backgroundColor: colors.background,
     flex: 1,
   },
-  scrollViewContainer: {},
   main_activityContainer: {
     marginTop: 70,
     alignItems: "center",
@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     height: 65,
     width: 65,
-    backgroundColor: "#F4F4F4",
+    backgroundColor: colors.background,
     borderRadius: 7,
   },
   main_infoContainer: {
@@ -84,21 +84,16 @@ export const styles = StyleSheet.create({
     overflow: "hidden",
     borderBottomLeftRadius: 7,
     borderBottomRightRadius: 7,
-    borderBottomWidth: 1,
-    borderLeftWidth: 1,
-    borderRightWidth: 1,
-    borderColor: "#BFBFBF",
+
   },
   cancellButton: {
     width: "50%",
     justifyContent: "center",
     alignItems: "center",
-    borderRightWidth: 1,
-    borderColor: "#BFBFBF",
   },
   messagesButton: {
     width: "50%",
     justifyContent: "center",
     alignItems: "center",
-  },
+  }
 });
